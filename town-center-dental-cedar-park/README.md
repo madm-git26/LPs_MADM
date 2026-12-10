@@ -1,6 +1,6 @@
 # Town Center Dental — Cedar Park, TX — "USE IT OR LOSE IT" landing page
 
-Year-end dental benefits page for Google Ads (Demand Gen & Display).
+Year-end dental benefits page for Google Ads (Demand Gen & Display). Robots: `noindex, follow`. Meta title and description as supplied by the client.
 
 - **Page:** `use-it-or-lose-it.html` (+ `assets/`)
 - **Single downloadable file:** `Town-Center-Dental-Cedar-Park-Use-It-Or-Lose-It.html` (rebuild with `python3 bundle.py use-it-or-lose-it.html Town-Center-Dental-Cedar-Park-Use-It-Or-Lose-It.html`)
