@@ -35,4 +35,7 @@ Desktop-only top bar with countdown → sticky header → hero (countdown, Book 
 3. The $99 special is still running through December.
 
 ## Tracking
-`assets/js/lp.js` fires `click_to_call`, `click_book_online` (modento.io links) and `click_directions` to gtag / dataLayer / fbq. Add the Ads conversion ID and labels in `CONFIG` if needed. Live Google rating: add a Places API key in `assets/js/gmb-widget.js` (optional; the page works without it).
+- **Google Tag Manager GTM-MK3GR9W** is at the top of `<head>`, exactly as the client supplied it. Tested Dec 10, 2026 with all tag hits blocked: the container loads and fires the same tags as with Google's standard snippet, and its own link-click triggers see the call and book clicks.
+- `assets/js/lp.js` pushes `click_to_call`, `click_book_online` (modento.io links) and `click_directions` to the dataLayer **once per click**. GTM also treats `gtag('event', …)` calls as events, so the page no longer calls `gtag('event')`; that would count every click twice. `gtag` is used only if an Ads conversion ID and labels are added to `CONFIG` (leave empty when conversions are set up in GTM).
+- The container includes Google's call-tracking loader (wcm), which may swap (512) 273-4551 for a Google forwarding number for ad visitors. That is expected.
+- Optional live Google rating: add a Places API key in `assets/js/gmb-widget.js`. The page works without it.

@@ -1,6 +1,6 @@
 /* ==========================================================================
    Town Center Dental — Cedar Park, TX — "Use It or Lose It"
-   - Google Ads / GA4 conversion event hooks
+   - Click events for Google Tag Manager (GTM-MK3GR9W) / optional Ads conversion
    - Live countdown to the Dec 31 benefits deadline (Central time)
    - Scroll-reveal (fails open), sticky header, open/closed hours logic
    ========================================================================== */
@@ -16,15 +16,15 @@
     DEADLINE_ISO: '2026-12-31T23:59:59-06:00'   // Cedar Park is on CST (UTC-6) by Dec 31
   };
 
+  // The page loads Google Tag Manager (GTM-MK3GR9W). GTM treats gtag('event', …)
+  // pushes as events too, so each click is pushed to the dataLayer ONCE, as a
+  // plain {event: …} object; gtag is used only for an optional direct Ads conversion.
   function track(eventName, label) {
     try {
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', eventName, { event_category: 'landing_page', event_label: document.body.getAttribute('data-lp') || 'lp' });
-        if (CONFIG.ADS_CONVERSION_ID && label) window.gtag('event', 'conversion', { send_to: CONFIG.ADS_CONVERSION_ID + '/' + label });
-      }
-      if (typeof window.fbq === 'function') window.fbq('trackCustom', eventName);
       window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: eventName });
+      window.dataLayer.push({ event: eventName, event_category: 'landing_page', event_label: document.body.getAttribute('data-lp') || 'lp' });
+      if (CONFIG.ADS_CONVERSION_ID && label && typeof window.gtag === 'function') window.gtag('event', 'conversion', { send_to: CONFIG.ADS_CONVERSION_ID + '/' + label });
+      if (typeof window.fbq === 'function') window.fbq('trackCustom', eventName);
     } catch (e) { /* tracking must never break the page */ }
   }
 

@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MK3GR9W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
 <title>USE IT OR LOSE IT: Use Your 2026 Dental Benefits Before Dec 31 | Town Center Dental, Cedar Park TX</title>
 <meta name="description" content="On most dental plans, unused 2026 benefits expire December 31. Book with Dr. Samir Momin, DDS at Town Center Dental, 905 E Whitestone Blvd, Cedar Park. All PPO plans accepted, Delta Dental in-network. Call (512) 273-4551.">
 <meta name="robots" content="noindex, nofollow">
@@ -803,7 +811,7 @@ p { margin: 0 0 1em; }
 <script>
 /* ==========================================================================
    Town Center Dental — Cedar Park, TX — "Use It or Lose It"
-   - Google Ads / GA4 conversion event hooks
+   - Click events for Google Tag Manager (GTM-MK3GR9W) / optional Ads conversion
    - Live countdown to the Dec 31 benefits deadline (Central time)
    - Scroll-reveal (fails open), sticky header, open/closed hours logic
    ========================================================================== */
@@ -819,15 +827,15 @@ p { margin: 0 0 1em; }
     DEADLINE_ISO: '2026-12-31T23:59:59-06:00'   // Cedar Park is on CST (UTC-6) by Dec 31
   };
 
+  // The page loads Google Tag Manager (GTM-MK3GR9W). GTM treats gtag('event', …)
+  // pushes as events too, so each click is pushed to the dataLayer ONCE, as a
+  // plain {event: …} object; gtag is used only for an optional direct Ads conversion.
   function track(eventName, label) {
     try {
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', eventName, { event_category: 'landing_page', event_label: document.body.getAttribute('data-lp') || 'lp' });
-        if (CONFIG.ADS_CONVERSION_ID && label) window.gtag('event', 'conversion', { send_to: CONFIG.ADS_CONVERSION_ID + '/' + label });
-      }
-      if (typeof window.fbq === 'function') window.fbq('trackCustom', eventName);
       window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: eventName });
+      window.dataLayer.push({ event: eventName, event_category: 'landing_page', event_label: document.body.getAttribute('data-lp') || 'lp' });
+      if (CONFIG.ADS_CONVERSION_ID && label && typeof window.gtag === 'function') window.gtag('event', 'conversion', { send_to: CONFIG.ADS_CONVERSION_ID + '/' + label });
+      if (typeof window.fbq === 'function') window.fbq('trackCustom', eventName);
     } catch (e) { /* tracking must never break the page */ }
   }
 
