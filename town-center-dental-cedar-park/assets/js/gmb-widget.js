@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Madison Dental Loft (Midtown) — live Google rating & reviews widget
+   Town Center Dental (Cedar Park, TX) — live Google rating & reviews widget
    Pulls real, current data from the Google Maps Platform Places API on every
    page load (no hardcoded number). Requires a Places-API-enabled key — see
    README.md "Live Google reviews widget" for setup. Fails open: if the key
@@ -14,7 +14,7 @@
     // Paste a Places-API-enabled Google Maps Platform key here, restricted
     // (HTTP referrers) to this page's domain in Google Cloud Console.
     PLACES_API_KEY: '',
-    PLACE_QUERY: 'Madison Dental Loft, 30 E 40th St Rm 806, New York, NY 10016',
+    PLACE_QUERY: 'Town Center Dental, 905 E Whitestone Blvd Suite D, Cedar Park, TX 78613',
     MAX_REVIEWS: 0,   // 0 = keep the vetted review cards in the page; only rating and count go live
     CACHE_MINUTES: 60
   };
@@ -109,7 +109,7 @@
 
   function fromCache() {
     try {
-      var raw = sessionStorage.getItem('gmb-place-cache-madison-midtown');
+      var raw = sessionStorage.getItem('gmb-place-cache-tcd-cedar-park');
       if (!raw) return null;
       var parsed = JSON.parse(raw);
       if (Date.now() - parsed.ts > CONFIG.CACHE_MINUTES * 60000) return null;
@@ -118,7 +118,7 @@
   }
 
   function toCache(place) {
-    try { sessionStorage.setItem('gmb-place-cache-madison-midtown', JSON.stringify({ ts: Date.now(), place: place })); } catch (e) { /* private mode etc — skip caching */ }
+    try { sessionStorage.setItem('gmb-place-cache-tcd-cedar-park', JSON.stringify({ ts: Date.now(), place: place })); } catch (e) { /* private mode etc — skip caching */ }
   }
 
   function loadPlaces() {

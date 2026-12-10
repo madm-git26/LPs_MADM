@@ -1,19 +1,19 @@
 /* ==========================================================================
-   Madison Dental Loft — Midtown Manhattan — "Use It or Lose It"
+   Town Center Dental — Cedar Park, TX — "Use It or Lose It"
    - Google Ads / GA4 conversion event hooks
-   - Live countdown to the Dec 31 benefits deadline (Eastern time)
+   - Live countdown to the Dec 31 benefits deadline (Central time)
    - Scroll-reveal (fails open), sticky header, open/closed hours logic
    ========================================================================== */
 (function () {
   'use strict';
 
   var CONFIG = {
-    PHONE_E164: '+16469309679',
+    PHONE_E164: '+15122734551',
     ADS_CONVERSION_ID: '',   // e.g. 'AW-123456789'
     LABEL_CALL: '',
     LABEL_BOOK: '',
-    TIMEZONE: 'America/New_York',
-    DEADLINE_ISO: '2026-12-31T23:59:59-05:00'   // New York is on EST (UTC-5) by Dec 31
+    TIMEZONE: 'America/Chicago',
+    DEADLINE_ISO: '2026-12-31T23:59:59-06:00'   // Cedar Park is on CST (UTC-6) by Dec 31
   };
 
   function track(eventName, label) {
@@ -33,7 +33,7 @@
     if (!link) return;
     var href = link.getAttribute('href') || '';
     if (href.indexOf('tel:') === 0) track('click_to_call', CONFIG.LABEL_CALL);
-    else if (href.indexOf('allinone.dental') > -1) track('click_book_online', CONFIG.LABEL_BOOK);
+    else if (href.indexOf('modento.io') > -1) track('click_book_online', CONFIG.LABEL_BOOK);
     else if (href.indexOf('maps') > -1 || href.indexOf('goo.gl') > -1) track('click_directions', '');
   });
 
@@ -53,19 +53,22 @@
     var timer = setInterval(paint, 1000);
   }
 
-  // Mon 1 … Sun 0. [openMinutes, closeMinutes], 'select' (open only some Saturdays), or null when closed.
+  // Mon 1 … Sun 0. [openMinutes, closeMinutes] or null when closed.
+  // Hours from mytowncenterdental.com and the Google listing (Dec 2026).
   var HOURS = {
-    1: [540, 1080], // Mon  9:00a–6:00p
-    2: [540, 1080], // Tue  9:00a–6:00p
-    3: [540, 1080], // Wed  9:00a–6:00p
-    4: [540, 1080], // Thu  9:00a–6:00p
-    5: [540, 1020], // Fri  9:00a–5:00p
-    6: 'select',    // Sat  9:00a–3:00p on select Saturdays only
-    0: null         // Sun closed
+    1: [480, 1020], // Mon  8:00a–5:00p
+    2: [480, 1020], // Tue  8:00a–5:00p
+    3: [480, 1020], // Wed  8:00a–5:00p
+    4: [480, 1020], // Thu  8:00a–5:00p
+    5: [480, 900],  // Fri  8:00a–3:00p
+    6: null,        // Sat  closed
+    0: null         // Sun  closed
   };
-  // From the practice's booking calendar (Oct 2026). Confirm with the office and update as needed.
-  var OPEN_SATURDAYS = ['2026-10-17', '2026-10-31', '2026-11-14', '2026-12-05', '2026-12-12'];
-  var CLOSED_DATES = ['2026-11-26', '2026-11-27', '2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01'];
+  var OPEN_SATURDAYS = [];
+  // The practice has not published holiday hours. On these dates the page
+  // shows the neutral data-holiday-text instead of "Open now".
+  var HOLIDAY_DATES = ['2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01'];
+  var CLOSED_DATES = [];
 
   function localNow() {
     var parts = new Intl.DateTimeFormat('en-US', { timeZone: CONFIG.TIMEZONE, weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
@@ -80,12 +83,14 @@
     if (todayRow) todayRow.classList.add('is-today');
     var span = HOURS[now.day];
     var state;
-    if (CLOSED_DATES.indexOf(now.ymd) > -1) state = 'closed';
+    if (HOLIDAY_DATES.indexOf(now.ymd) > -1) state = 'holiday';
+    else if (CLOSED_DATES.indexOf(now.ymd) > -1) state = 'closed';
     else if (span === 'select') state = (OPEN_SATURDAYS.indexOf(now.ymd) > -1 && now.minutes >= 540 && now.minutes < 900) ? 'select' : 'closed';
     else state = (span && now.minutes >= span[0] && now.minutes < span[1]) ? 'open' : 'closed';
     document.querySelectorAll('[data-open-status]').forEach(function (el) {
       var text = state === 'open' ? (el.getAttribute('data-open-text') || 'Open now')
                : state === 'select' ? (el.getAttribute('data-select-text') || 'Open select Saturdays')
+               : state === 'holiday' ? (el.getAttribute('data-holiday-text') || 'Holiday hours — please call to confirm')
                : (el.getAttribute('data-closed-text') || 'Closed right now');
       el.textContent = text;
       el.classList.toggle('is-open', state === 'open');
